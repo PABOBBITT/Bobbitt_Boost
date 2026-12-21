@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bobbitt Boost</title>
+    <style>
+        /* Complete Self-Contained Light Theme Design System */
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-muted: #e2e8f0;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --border-focus: #6366f1;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-soft: #eef2ff;
+            --emerald: #10b981;
+            --emerald-dark: #059669;
+            --emerald-soft: #ecfdf5;
+            --violet: #7c3aed;
+            --violet-soft: #f5f3ff;
+            --violet-border: #ddd6fe;
+            --amber: #d97706;
+            --amber-soft: #fffbeb;
+            --rose: #e11d48;
+            --rose-soft: #fff1f2;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+            --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.45;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Layout Containers */
+        .app-shell {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 12px 14px 48px;
+        }
+
+        /* Header */
+        .top-header {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 12px 14px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 14px;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+            flex-shrink: 0;
+        }
+
+        .brand-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            margin: 2px 0 0;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Sync Status Pill */
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .sync-pill .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+
+        .sync-pill.live {
+            background: #ecfdf5;
+            color: #059669;
+            border-color: #a7f3d0;
+        }
+
+        .sync-pill.live .sync-dot {
+            background: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+        }
+
+        .sync-pill.local {
+            background: #fffbeb;
+            color: #b45309;
+            border-color: #fde68a;
+        }
+
+        .sync-pill.local .sync-dot {
+            background: #f59e0b;
+        }
+
+        /* Date Picker Bar */
+        .date-bar {
+            display: flex;
+            align-items: center;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .date-nav-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease;
+        }
+
+        .date-nav-btn:hover, .date-nav-btn:active {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .date-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .date-label-btn {
+            border: none;
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        #date-picker {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* Profile Pills Row */
+        .pills-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 12px 2px 2px;
+            scrollbar-width: none;
+        }
+        .pills-row::-webkit-scrollbar { display: none; }
+
+        .pill-btn {
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+            color: var(--text-secondary);
+            padding: 8px 13px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .pill-btn.active {
+            background: var(--text-main);
+            color: #ffffff;
+            border-color: var(--text-main);
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+        }
+
+        .pill-btn.add-member-pill {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-color: #c7d2fe;
+        }
+
+        .member-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Hero Score Card */
+        .hero-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .hero-kicker {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            margin: 0 0 4px;
+        }
+
+        .hero-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-sub {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin: 4px 0 0;
+        }
+
+        .hero-score-box {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .hero-credits {
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-credits span {
+            font-size: 15px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .hero-percent {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: var(--radius-full);
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-top: 14px;
+        }
+
+        .progress-track.light {
+            background: #e2e8f0;
+            height: 8px;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 0.35s ease;
+            background: linear-gradient(90deg, #10b981, #34d399);
+        }
+
+        /* Overview Grid */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 12px;
+        }
+
+        .member-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .member-card:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .member-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .member-identity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            color: #fff;
+            font-weight: 800;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .member-name {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .member-meta {
+            margin: 2px 0 0;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .member-score-right {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .score-ratio {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .score-ratio small {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .pct-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            background: var(--primary-soft);
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .pct-badge.complete {
+            background: var(--emerald-soft);
+            color: var(--emerald-dark);
+        }
+
+        /* Member Detail View */
+        .detail-header-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .detail-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .detail-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn {
+            border: 1px solid transparent;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn:active { transform: scale(0.97); }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        .btn-secondary {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border-color: var(--border-light);
+        }
+        .btn-secondary:hover { background: #e2e8f0; color: var(--text-main); }
+
+        .btn-danger {
+            background: var(--rose-soft);
+            color: var(--rose);
+            border-color: #fecdd3;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background: #fff;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .icon-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
+        .icon-btn.danger:hover { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
+
+        /* Filter Tabs */
+        .toolbar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: inline-flex;
+            background: #e2e8f0;
+            padding: 3px;
+            border-radius: var(--radius-md);
+            gap: 2px;
+        }
+
+        .filter-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #ffffff;
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Objective Cards */
+        .obj-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .obj-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .obj-card.completed {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+
+        .obj-card.snoozed {
+            background: #f5f3ff;
+            border-color: #ddd6fe;
+            opacity: 0.78;
+        }
+
+        .check-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .check-btn.checked {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            transform: scale(1.03);
+        }
+
+        .obj-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .obj-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .obj-card.completed .obj-title {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        .obj-card.snoozed .obj-title {
+            color: #64748b;
+        }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            background: #f1f5f9;
+            color: var(--text-secondary);
+        }
+
+        .badge.daily { background: var(--primary-soft); color: var(--primary); }
+        .badge.onetime { background: var(--amber-soft); color: var(--amber); }
+        .badge.weekly { background: var(--violet-soft); color: var(--violet); }
+        .badge.snoozed-tag { background: var(--violet); color: #ffffff; }
+
+        .obj-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .snooze-btn {
+            border: 1px solid var(--violet-border);
+            background: var(--violet-soft);
+            color: var(--violet);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .snooze-btn.active {
+            background: var(--violet);
+            color: #ffffff;
+            border-color: var(--violet);
+        }
+
+        .snooze-btn:disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        .credit-pill {
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: var(--radius-full);
+            background: var(--primary-soft);
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .obj-card.completed .credit-pill {
+            background: var(--emerald-soft);
+            color: var(--emerald-dark);
+        }
+
+        .obj-card.snoozed .credit-pill {
+            background: #e2e8f0;
+            color: #64748b;
+            text-decoration: line-through;
+        }
+
+        .empty-state {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 32px 16px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-panel {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 440px;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            padding: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+        }
+
+        .preset-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .preset-btn {
+            border: 1px solid var(--border-light);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 8px 4px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+
+        .preset-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: #c7d2fe; }
+
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .type-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 9px 4px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .type-btn.active {
+            background: #ffffff;
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .type-hint {
+            margin: 6px 2px 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .snooze-box {
+            display: none;
+            background: var(--violet-soft);
+            border: 1px solid var(--violet-border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .snooze-box.open { display: block; }
+
+        .snooze-box-title {
+            margin: 0 0 2px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #4c1d95;
+        }
+
+        .snooze-box-sub {
+            margin: 0 0 8px;
+            font-size: 11px;
+            color: #6d28d9;
+        }
+
+        .color-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .color-swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .color-swatch.selected {
+            border-color: var(--text-main);
+            transform: scale(1.1);
+        }
+
+        .modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 200;
+            white-space: nowrap;
+            max-width: 92vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 150;
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 520px) {
+            .obj-card {
+                flex-wrap: wrap;
+                align-items: flex-start;
+            }
+            .obj-right {
+                width: 100%;
+                padding-left: 44px;
+                justify-content: flex-start;
+            }
+            .hero-credits {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-shell">
+        <!-- Header & Navigation -->
+        <header class="top-header">
+            <div class="header-row">
+                <div class="brand">
+                    <div class="brand-icon">★</div>
+                    <div>
+                        <div class="brand-title-row">
+                            <h1>Bobbitt Boost</h1>
+                            <span class="sync-pill" id="sync-pill" title="Database sync status">
+                                <span class="sync-dot"></span>
+                                <span id="sync-text">Connecting...</span>
+                            </span>
+                        </div>
+                        <p class="brand-sub">Daily Family Scoreboard</p>
+                    </div>
+                </div>
+
+                <!-- Date Picker -->
+                <div class="date-bar">
+                    <button type="button" class="date-nav-btn" id="prev-day-btn" aria-label="Previous day">‹</button>
+                    <div class="date-input-wrap">
+                        <button type="button" class="date-label-btn" id="date-label">Today</button>
+                        <input type="date" id="date-picker" aria-label="Choose date">
+                    </div>
+                    <button type="button" class="date-nav-btn" id="next-day-btn" aria-label="Next day">›</button>
+                </div>
+            </div>
+
+            <!-- Member Selector Pills -->
+            <nav class="pills-row" id="member-pills" aria-label="Family members"></nav>
+        </header>
+
+        <!-- Dynamic Main Content -->
+        <main id="main-content"></main>
+    </div>
+
+    <!-- Objective Modal -->
+    <div class="modal-backdrop" id="objective-modal" role="dialog" aria-modal="true" aria-labelledby="obj-modal-title">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h2 class="modal-title" id="obj-modal-title">Add Objective</h2>
+                <button type="button" class="icon-btn" id="close-obj-modal" aria-label="Close">✕</button>
+            </div>
+            <form id="objective-form">
+                <input type="hidden" id="obj-id">
+                <input type="hidden" id="obj-member-id">
+                <input type="hidden" id="obj-type" value="daily">
+
+                <div class="form-group">
+                    <label class="form-label" for="obj-title">Objective Title</label>
+                    <input type="text" id="obj-title" class="form-input" placeholder="e.g., Make bed, Read 20 minutes" maxlength="80" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="obj-credits">Credits Value</label>
+                    <div class="preset-row">
+                        <button type="button" class="preset-btn credit-preset" data-val="1">+1</button>
+                        <button type="button" class="preset-btn credit-preset" data-val="2">+2</button>
+                        <button type="button" class="preset-btn credit-preset" data-val="5">+5</button>
+                        <button type="button" class="preset-btn credit-preset" data-val="10">+10</button>
+                    </div>
+                    <input type="number" id="obj-credits" class="form-input" min="1" max="100" value="5" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="obj-category">Category / Tag (Optional)</label>
+                    <input type="text" id="obj-category" class="form-input" placeholder="e.g., Chores, School, Kindness, Health" maxlength="24">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Objective Type</label>
+                    <div class="type-grid">
+                        <button type="button" class="type-btn active" data-type="daily">↻ Daily</button>
+                        <button type="button" class="type-btn" data-type="onetime">• One-Time</button>
+                        <button type="button" class="type-btn" data-type="weekly">🌙 Weekly</button>
+                    </div>
+                    <p class="type-hint" id="obj-type-hint">Appears automatically every day.</p>
+                </div>
+
+                <div class="snooze-box" id="snooze-settings">
+                    <p class="snooze-box-title">Max Snoozes per Week</p>
+                    <p class="snooze-box-sub">Tracked Sun–Sat. Snoozed days won't count against the daily score.</p>
+                    <div class="preset-row">
+                        <button type="button" class="preset-btn snooze-preset" data-val="1">1</button>
+                        <button type="button" class="preset-btn snooze-preset" data-val="2">2</button>
+                        <button type="button" class="preset-btn snooze-preset" data-val="3">3</button>
+                        <button type="button" class="preset-btn snooze-preset" data-val="4">4</button>
+                    </div>
+                    <input type="number" id="obj-max-snoozes" class="form-input" min="1" max="6" value="2">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-obj-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Objective</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Family Member Modal -->
+    <div class="modal-backdrop" id="member-modal" role="dialog" aria-modal="true" aria-labelledby="member-modal-title">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h2 class="modal-title" id="member-modal-title">Add Family Member</h2>
+                <button type="button" class="icon-btn" id="close-member-modal" aria-label="Close">✕</button>
+            </div>
+            <form id="member-form">
+                <input type="hidden" id="member-id-input">
+                <input type="hidden" id="member-color-input" value="#4f46e5">
+
+                <div class="form-group">
+                    <label class="form-label" for="member-name-input">Name</label>
+                    <input type="text" id="member-name-input" class="form-input" placeholder="e.g., Sam" maxlength="30" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Accent Color</label>
+                    <div class="color-row" id="color-picker"></div>
+                </div>
+
+                <div class="modal-footer" style="justify-content: space-between;">
+                    <button type="button" class="btn btn-danger" id="delete-member-btn" style="display:none;">Remove</button>
+                    <div style="display:flex; gap:8px; margin-left:auto;">
+                        <button type="button" class="btn btn-secondary" id="cancel-member-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Firebase Configuration for Bobbitt Boost
+        const firebaseConfig = {
+            apiKey: "AIzaSyBRO6oGzMjqrHsHGLYZndXaqoM2mB7Ktto",
+            authDomain: "bobbitt-boost.firebaseapp.com",
+            projectId: "bobbitt-boost",
+            storageBucket: "bobbitt-boost.firebasestorage.app",
+            messagingSenderId: "407908478948",
+            appId: "1:407908478948:web:0db048187a57661f0be1f1",
+            measurementId: "G-RS6G3LVS5W"
+        };
+
+        const STORAGE_KEY = 'bobbitt_boost_state_v3';
+        const COLORS = ['#4f46e5', '#0d9488', '#e11d48', '#d97706', '#7c3aed', '#0284c7', '#16a34a'];
+
+        let db = null;
+        let familyDocRef = null;
+        let isRemoteConnected = false;
+
+        // --- Sync Status UI Helper ---
+        function setSyncStatus(mode, label) {
+            const pill = document.getElementById('sync-pill');
+            const text = document.getElementById('sync-text');
+            if (!pill || !text) return;
+            pill.classList.remove('live', 'local');
+            if (mode === 'live') {
+                pill.classList.add('live');
+                text.textContent = label || 'Live sync';
+            } else if (mode === 'local') {
+                pill.classList.add('local');
+                text.textContent = label || 'Local mode';
+            } else {
+                text.textContent = label || 'Connecting...';
+            }
+        }
+
+        // --- Date Utilities ---
+        function getTodayStr() {
+            return formatYMD(new Date());
+        }
+
+        function formatYMD(dt) {
+            const y = dt.getFullYear();
+            const m = String(dt.getMonth() + 1).padStart(2, '0');
+            const d = String(dt.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function shiftDate(dateStr, deltaDays) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return formatYMD(new Date(y, m - 1, d + deltaDays));
+        }
+
+        function formatDateLabel(dateStr) {
+            const today = getTodayStr();
+            if (dateStr === today) return 'Today';
+            if (dateStr === shiftDate(today, -1)) return 'Yesterday';
+            if (dateStr === shiftDate(today, 1)) return 'Tomorrow';
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return new Date(y, m - 1, d).toLocaleDateString('en-US', {
+                weekday: 'short', month: 'short', day: 'numeric'
+            });
+        }
+
+        // Sunday-Saturday week dates for any YYYY-MM-DD
+        function getWeekDates(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            const sunday = new Date(y, m - 1, d - dt.getDay());
+            const dates = [];
+            for (let i = 0; i < 7; i++) {
+                dates.push(formatYMD(new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + i)));
+            }
+            return dates;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function uid(prefix) {
+            return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        }
+
+        // --- Default Seed Data ---
+        function createSeedData() {
+            return {
+                members: [
+                    { id: 'member-pa', name: 'P.A.', color: '#4f46e5' },
+                    { id: 'member-jessica', name: 'Jessica Lynn', color: '#e11d48' },
+                    { id: 'member-ashby', name: 'Ashby', color: '#0d9488' },
+                    { id: 'member-elsie', name: 'Elsie', color: '#d97706' }
+                ],
+                objectives: [
+                    {
+                        id: 'obj-pa-walk',
+                        memberId: 'member-pa',
+                        title: 'Morning walk or workout',
+                        credits: 10,
+                        category: 'Health',
+                        type: 'weekly',
+                        maxSnoozesPerWeek: 2,
+                        targetDate: getTodayStr()
+                    },
+                    {
+                        id: 'obj-pa-desk',
+                        memberId: 'member-pa',
+                        title: 'Tidy up workspace',
+                        credits: 5,
+                        category: 'Chores',
+                        type: 'daily',
+                        maxSnoozesPerWeek: 0,
+                        targetDate: getTodayStr()
+                    },
+                    {
+                        id: 'obj-jl-meal',
+                        memberId: 'member-jessica',
+                        title: 'Family meal prep',
+                        credits: 10,
+                        category: 'Home',
+                        type: 'daily',
+                        maxSnoozesPerWeek: 0,
+                        targetDate: getTodayStr()
+                    },
+                    {
+                        id: 'obj-jl-read',
+                        memberId: 'member-jessica',
+                        title: '20 mins personal reading',
+                        credits: 5,
+                        category: 'Wellness',
+                        type: 'daily',
+                        maxSnoozesPerWeek: 0,
+                        targetDate: getTodayStr()
+                    },
+                    {
+                        id: 'obj-ashby-bed',
+                        memberId: 'member-ashby',
+                        title: 'Make bed',
+                        credits: 2,
+                        category: 'Chores',
+                        type: 'daily',
+                        maxSnoozesPerWeek: 0,
+                        targetDate: getTodayStr()
+                    },
+                    {
+                        id: 'obj-ashby-read',
+                        memberId: 'member-ashby',
+                        title: 'Read for 20 minutes',
+                        credits: 5,
+                        category: 'School',
+                        type: 'daily',
+                        maxSnoozesPerWeek: 0,
+                        targetDate: getTodayStr()
+                    },
+                    {
+                        id: 'obj-elsie-toys',
+                        memberId: 'member-elsie',
+                        title: 'Pick up toys',
+                        credits: 2,
+                        category: 'Chores',
+                        type: 'daily',
+                        maxSnoozesPerWeek: 0,
+                        targetDate: getTodayStr()
+                    },
+                    {
+                        id: 'obj-elsie-kind',
+                        memberId: 'member-elsie',
+                        title: 'Practice kindness',
+                        credits: 5,
+                        category: 'Kindness',
+                        type: 'daily',
+                        maxSnoozesPerWeek: 0,
+                        targetDate: getTodayStr()
+                    }
+                ],
+                completions: {}, // key: `${date}_${objectiveId}` -> true
+                snoozes: {}      // key: `${date}_${objectiveId}` -> true
+            };
+        }
+
+        // --- App State ---
+        const state = {
+            selectedDate: getTodayStr(),
+            activeView: 'overview', // 'overview' or memberId
+            objFilter: 'all',       // 'all' | 'todo' | 'done'
+            members: [],
+            objectives: [],
+            completions: {},
+            snoozes: {},
+            celebratedKeys: new Set()
+        };
+
+        function getSerializableState() {
+            return {
+                members: state.members,
+                objectives: state.objectives,
+                completions: state.completions,
+                snoozes: state.snoozes,
+                updatedAt: Date.now()
+            };
+        }
+
+        function applyRemoteState(data) {
+            if (!data || !Array.isArray(data.members)) return;
+            state.members = data.members;
+            state.objectives = Array.isArray(data.objectives) ? data.objectives : [];
+            state.completions = data.completions && typeof data.completions === 'object' ? data.completions : {};
+            state.snoozes = data.snoozes && typeof data.snoozes === 'object' ? data.snoozes : {};
+            saveLocalOnly();
+            render();
+        }
+
+        function loadLocalData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed.members) && parsed.members.length > 0) {
+                        state.members = parsed.members;
+                        state.objectives = Array.isArray(parsed.objectives) ? parsed.objectives : [];
+                        state.completions = parsed.completions || {};
+                        state.snoozes = parsed.snoozes || {};
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not read saved local data, using defaults.');
+            }
+            const seed = createSeedData();
+            state.members = seed.members;
+            state.objectives = seed.objectives;
+            state.completions = seed.completions;
+            state.snoozes = seed.snoozes;
+            saveLocalOnly();
+        }
+
+        function saveLocalOnly() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(getSerializableState()));
+            } catch (e) {
+                console.warn('Could not save data locally.');
+            }
+        }
+
+        // Persist to both localStorage (instant) and Firestore (real-time across devices)
+        async function persistState() {
+            saveLocalOnly();
+            if (!familyDocRef) return;
+            try {
+                await setDoc(familyDocRef, getSerializableState(), { merge: false });
+                if (!isRemoteConnected) {
+                    isRemoteConnected = true;
+                    setSyncStatus('live', 'Live sync');
+                }
+            } catch (err) {
+                console.warn('Firestore write failed, staying in local mode:', err);
+                isRemoteConnected = false;
+                setSyncStatus('local', 'Local mode');
+            }
+        }
+
+        // --- Firebase Real-Time Sync Initialization ---
+        function initFirebaseSync() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                familyDocRef = doc(db, 'bobbittBoost', 'familyState');
+
+                onSnapshot(familyDocRef, (snapshot) => {
+                    isRemoteConnected = true;
+                    setSyncStatus('live', 'Live sync');
+                    if (snapshot.exists()) {
+                        applyRemoteState(snapshot.data());
+                    } else {
+                        // Seed the cloud document with the current state on first run
+                        setDoc(familyDocRef, getSerializableState()).catch((err) => {
+                            console.warn('Could not seed Firestore document:', err);
+                            setSyncStatus('local', 'Local mode');
+                        });
+                    }
+                }, (error) => {
+                    console.warn('Firestore listener error, falling back to local mode:', error);
+                    isRemoteConnected = false;
+                    setSyncStatus('local', 'Local mode');
+                });
+            } catch (err) {
+                console.warn('Firebase initialization failed, using localStorage fallback:', err);
+                isRemoteConnected = false;
+                setSyncStatus('local', 'Local mode');
+            }
+        }
+
+        // --- Scoring & Helpers ---
+        function getObjectiveType(obj) {
+            if (obj.type === 'weekly' || obj.type === 'onetime' || obj.type === 'daily') return obj.type;
+            return obj.isRecurring === false ? 'onetime' : 'daily';
+        }
+
+        function getObjectivesForMemberAndDate(memberId, dateStr) {
+            return state.objectives.filter(obj => {
+                if (obj.memberId !== memberId) return false;
+                const type = getObjectiveType(obj);
+                if (type === 'daily' || type === 'weekly') return true;
+                return obj.targetDate === dateStr;
+            });
+        }
+
+        function isCompleted(objId, dateStr) {
+            return Boolean(state.completions[`${dateStr}_${objId}`]);
+        }
+
+        function isSnoozed(objId, dateStr) {
+            return Boolean(state.snoozes[`${dateStr}_${objId}`]);
+        }
+
+        function getWeeklySnoozeCount(objId, dateStr) {
+            return getWeekDates(dateStr).reduce((acc, d) => acc + (isSnoozed(objId, d) ? 1 : 0), 0);
+        }
+
+        function getMemberScore(memberId, dateStr) {
+            const objs = getObjectivesForMemberAndDate(memberId, dateStr);
+            let totalCredits = 0;
+            let completedCredits = 0;
+            let completedCount = 0;
+            let snoozedCount = 0;
+
+            objs.forEach(o => {
+                const type = getObjectiveType(o);
+                if (type === 'weekly' && isSnoozed(o.id, dateStr)) {
+                    snoozedCount++;
+                    return; // Excluded from BOTH completed and available credits
+                }
+                const cr = Number(o.credits || 0);
+                totalCredits += cr;
+                if (isCompleted(o.id, dateStr)) {
+                    completedCredits += cr;
+                    completedCount++;
+                }
+            });
+
+            const activeCount = objs.length - snoozedCount;
+            const percent = totalCredits > 0
+                ? Math.round((completedCredits / totalCredits) * 100)
+                : (snoozedCount > 0 && activeCount === 0 ? 100 : 0);
+
+            return {
+                objs,
+                completedCount,
+                activeCount,
+                snoozedCount,
+                totalCount: objs.length,
+                completedCredits,
+                totalCredits,
+                percent
+            };
+        }
+
+        function getFamilyScore(dateStr) {
+            let completedCredits = 0;
+            let totalCredits = 0;
+            let completedCount = 0;
+            let activeCount = 0;
+            let snoozedCount = 0;
+
+            state.members.forEach(m => {
+                const s = getMemberScore(m.id, dateStr);
+                completedCredits += s.completedCredits;
+                totalCredits += s.totalCredits;
+                completedCount += s.completedCount;
+                activeCount += s.activeCount;
+                snoozedCount += s.snoozedCount;
+            });
+
+            const percent = totalCredits > 0 ? Math.round((completedCredits / totalCredits) * 100) : 0;
+            return { completedCredits, totalCredits, completedCount, activeCount, snoozedCount, percent };
+        }
+
+        // --- Toast & Confetti ---
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const pieces = [];
+            const palette = ['#4f46e5', '#10b981', '#f59e0b', '#e11d48', '#7c3aed', '#06b6d4'];
+            for (let i = 0; i < 85; i++) {
+                pieces.push({
+                    x: canvas.width * (0.2 + Math.random() * 0.6),
+                    y: canvas.height * 0.25,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: Math.random() * -11 - 3,
+                    size: Math.random() * 7 + 4,
+                    color: palette[i % palette.length],
+                    rot: Math.random() * Math.PI * 2,
+                    vrot: (Math.random() - 0.5) * 0.2
+                });
+            }
+            let frame = 0;
+            function tick() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.35;
+                    p.rot += p.vrot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                    ctx.restore();
+                });
+                frame++;
+                if (frame < 110) {
+                    requestAnimationFrame(tick);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        // --- Rendering ---
+        function renderHeader() {
+            document.getElementById('date-label').textContent = formatDateLabel(state.selectedDate);
+            document.getElementById('date-picker').value = state.selectedDate;
+
+            const pillsEl = document.getElementById('member-pills');
+            let html = `<button type="button" class="pill-btn ${state.activeView === 'overview' ? 'active' : ''}" data-view="overview">🏆 Family Overview</button>`;
+            state.members.forEach(m => {
+                const active = state.activeView === m.id;
+                html += `
+                    <button type="button" class="pill-btn ${active ? 'active' : ''}" data-view="${escapeHtml(m.id)}">
+                        <span class="member-dot" style="background:${escapeHtml(m.color)}"></span>
+                        ${escapeHtml(m.name)}
+                    </button>
+                `;
+            });
+            html += `<button type="button" class="pill-btn add-member-pill" id="open-add-member">+ Member</button>`;
+            pillsEl.innerHTML = html;
+
+            pillsEl.querySelectorAll('[data-view]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeView = btn.dataset.view;
+                    state.objFilter = 'all';
+                    render();
+                });
+            });
+            document.getElementById('open-add-member').addEventListener('click', () => openMemberModal(null));
+        }
+
+        function renderOverview() {
+            const fam = getFamilyScore(state.selectedDate);
+            const dateLabel = formatDateLabel(state.selectedDate);
+
+            const cardsHtml = state.members.map(m => {
+                const s = getMemberScore(m.id, state.selectedDate);
+                const initial = (m.name || '?').trim().charAt(0).toUpperCase();
+                const metaText = s.totalCount === 0
+                    ? 'No objectives yet'
+                    : `${s.completedCount} of ${s.activeCount} done${s.snoozedCount > 0 ? ` • ${s.snoozedCount} snoozed` : ''}`;
+                return `
+                    <div class="member-card" data-open-member="${escapeHtml(m.id)}">
+                        <div class="member-card-top">
+                            <div class="member-identity">
+                                <div class="avatar-circle" style="background:${escapeHtml(m.color)}">${escapeHtml(initial)}</div>
+                                <div style="min-width:0;">
+                                    <h3 class="member-name">${escapeHtml(m.name)}</h3>
+                                    <p class="member-meta">${metaText}</p>
+                                </div>
+                            </div>
+                            <div class="member-score-right">
+                                <div class="score-ratio">${s.completedCredits} <small>/ ${s.totalCredits} cr</small></div>
+                                <span class="pct-badge ${s.percent === 100 && s.totalCredits > 0 ? 'complete' : ''}">${s.percent}%</span>
+                            </div>
+                        </div>
+                        <div class="progress-track light">
+                            <div class="progress-fill" style="width:${Math.min(100, s.percent)}%; background:${escapeHtml(m.color)};"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <section class="hero-card">
+                    <div class="hero-top">
+                        <div>
+                            <p class="hero-kicker">Family Overview • ${escapeHtml(dateLabel)}</p>
+                            <h2 class="hero-title">Daily Scoreboard</h2>
+                            <p class="hero-sub">
+                                ${fam.completedCount} of ${fam.activeCount} objectives done across ${state.members.length} members${fam.snoozedCount > 0 ? ` • (${fam.snoozedCount} snoozed)` : ''}
+                            </p>
+                        </div>
+                        <div class="hero-score-box">
+                            <div class="hero-credits">${fam.completedCredits} <span>/ ${fam.totalCredits}</span></div>
+                            <span class="hero-percent">${fam.percent}%</span>
+                        </div>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:${Math.min(100, fam.percent)}%;"></div>
+                    </div>
+                </section>
+
+                <section class="members-grid">
+                    ${cardsHtml || `<div class="empty-state">No family members yet. Tap <strong>+ Member</strong> above to add one!</div>`}
+                </section>
+            `;
+        }
+
+        function renderMemberView(member) {
+            const s = getMemberScore(member.id, state.selectedDate);
+            const dateLabel = formatDateLabel(state.selectedDate);
+            const initial = (member.name || '?').trim().charAt(0).toUpperCase();
+
+            let list = s.objs;
+            if (state.objFilter === 'todo') {
+                list = s.objs.filter(o => !isCompleted(o.id, state.selectedDate) && !(getObjectiveType(o) === 'weekly' && isSnoozed(o.id, state.selectedDate)));
+            } else if (state.objFilter === 'done') {
+                list = s.objs.filter(o => isCompleted(o.id, state.selectedDate));
+            }
+
+            const objsHtml = list.length === 0
+                ? `<div class="empty-state">
+                        <p style="margin:0 0 10px; font-weight:700; color:#334155;">No objectives in this view.</p>
+                        <button type="button" class="btn btn-primary" data-add-obj="${escapeHtml(member.id)}">+ Add Objective</button>
+                   </div>`
+                : list.map(obj => {
+                    const type = getObjectiveType(obj);
+                    const isWeekly = type === 'weekly';
+                    const done = isCompleted(obj.id, state.selectedDate);
+                    const snoozed = isWeekly && isSnoozed(obj.id, state.selectedDate);
+                    const maxSnoozes = Math.max(1, Math.min(6, parseInt(obj.maxSnoozesPerWeek, 10) || 2));
+                    const usedSnoozes = isWeekly ? getWeeklySnoozeCount(obj.id, state.selectedDate) : 0;
+                    const remainingSnoozes = Math.max(0, maxSnoozes - usedSnoozes);
+                    const canSnooze = snoozed || remainingSnoozes > 0;
+
+                    return `
+                        <article class="obj-card ${done ? 'completed' : ''} ${snoozed ? 'snoozed' : ''}">
+                            <button type="button" class="check-btn ${done ? 'checked' : ''}" data-toggle-done="${escapeHtml(obj.id)}" aria-label="Toggle objective completion">
+                                ${done ? '✓' : ''}
+                            </button>
+                            <div class="obj-body">
+                                <p class="obj-title">${escapeHtml(obj.title)}</p>
+                                <div class="badges-row">
+                                    ${obj.category ? `<span class="badge">${escapeHtml(obj.category)}</span>` : ''}
+                                    ${isWeekly
+                                        ? `<span class="badge weekly">🌙 Weekly • ${remainingSnoozes}/${maxSnoozes} left</span>`
+                                        : (type === 'daily'
+                                            ? `<span class="badge daily">↻ Daily</span>`
+                                            : `<span class="badge onetime">• One-Time</span>`)
+                                    }
+                                    ${snoozed ? `<span class="badge snoozed-tag">Snoozed</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="obj-right">
+                                ${isWeekly ? `
+                                    <button type="button" class="snooze-btn ${snoozed ? 'active' : ''}"
+                                        data-toggle-snooze="${escapeHtml(obj.id)}"
+                                        ${!canSnooze ? 'disabled' : ''}>
+                                        🌙 ${snoozed ? 'Unsnooze' : (canSnooze ? 'Snooze' : '0 left')}
+                                    </button>
+                                ` : ''}
+                                <span class="credit-pill">+${Number(obj.credits || 0)} cr</span>
+                                <button type="button" class="icon-btn" data-edit-obj="${escapeHtml(obj.id)}" title="Edit objective" aria-label="Edit">✎</button>
+                                <button type="button" class="icon-btn danger" data-delete-obj="${escapeHtml(obj.id)}" title="Delete objective" aria-label="Delete">🗑</button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+            return `
+                <section class="detail-header-card">
+                    <div class="detail-top">
+                        <div class="member-identity">
+                            <div class="avatar-circle" style="background:${escapeHtml(member.color)}">${escapeHtml(initial)}</div>
+                            <div>
+                                <h2 class="member-name" style="font-size:20px;">${escapeHtml(member.name)}</h2>
+                                <p class="member-meta">
+                                    ${escapeHtml(dateLabel)} • ${s.completedCount} of ${s.activeCount} done${s.snoozedCount > 0 ? ` <span style="color:#7c3aed;">(${s.snoozedCount} snoozed)</span>` : ''}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="detail-actions">
+                            <div class="member-score-right" style="margin-right:6px;">
+                                <div class="score-ratio" style="font-size:19px;">${s.completedCredits} <small>/ ${s.totalCredits} cr</small></div>
+                                <span class="pct-badge ${s.percent === 100 && s.totalCredits > 0 ? 'complete' : ''}">${s.percent}%</span>
+                            </div>
+                            <button type="button" class="icon-btn" data-edit-member="${escapeHtml(member.id)}" title="Edit member" aria-label="Edit member">✎</button>
+                        </div>
+                    </div>
+                    <div class="progress-track light">
+                        <div class="progress-fill" style="width:${Math.min(100, s.percent)}%; background:${escapeHtml(member.color)};"></div>
+                    </div>
+                </section>
+
+                <div class="toolbar-row">
+                    <div class="filter-group">
+                        <button type="button" class="filter-btn ${state.objFilter === 'all' ? 'active' : ''}" data-filter="all">All (${s.totalCount})</button>
+                        <button type="button" class="filter-btn ${state.objFilter === 'todo' ? 'active' : ''}" data-filter="todo">To Do (${Math.max(0, s.activeCount - s.completedCount)})</button>
+                        <button type="button" class="filter-btn ${state.objFilter === 'done' ? 'active' : ''}" data-filter="done">Done (${s.completedCount})</button>
+                    </div>
+                    <button type="button" class="btn btn-primary" data-add-obj="${escapeHtml(member.id)}">+ Add Objective</button>
+                </div>
+
+                <section class="obj-list">${objsHtml}</section>
+            `;
+        }
+
+        function render() {
+            renderHeader();
+            const main = document.getElementById('main-content');
+
+            if (state.activeView === 'overview') {
+                main.innerHTML = renderOverview();
+                main.querySelectorAll('[data-open-member]').forEach(el => {
+                    el.addEventListener('click', () => {
+                        state.activeView = el.dataset.openMember;
+                        state.objFilter = 'all';
+                        render();
+                    });
+                });
+                return;
+            }
+
+            const member = state.members.find(m => m.id === state.activeView);
+            if (!member) {
+                state.activeView = 'overview';
+                main.innerHTML = renderOverview();
+                return;
+            }
+
+            main.innerHTML = renderMemberView(member);
+
+            main.querySelectorAll('[data-filter]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.objFilter = btn.dataset.filter;
+                    render();
+                });
+            });
+            main.querySelectorAll('[data-add-obj]').forEach(btn => {
+                btn.addEventListener('click', () => openObjectiveModal(btn.dataset.addObj, null));
+            });
+            main.querySelectorAll('[data-edit-obj]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const obj = state.objectives.find(o => o.id === btn.dataset.editObj);
+                    if (obj) openObjectiveModal(obj.memberId, obj);
+                });
+            });
+            main.querySelectorAll('[data-delete-obj]').forEach(btn => {
+                btn.addEventListener('click', () => deleteObjective(btn.dataset.deleteObj));
+            });
+            main.querySelectorAll('[data-toggle-done]').forEach(btn => {
+                btn.addEventListener('click', () => toggleCompletion(btn.dataset.toggleDone, member.id));
+            });
+            main.querySelectorAll('[data-toggle-snooze]').forEach(btn => {
+                btn.addEventListener('click', () => toggleSnooze(btn.dataset.toggleSnooze, member.id));
+            });
+            main.querySelectorAll('[data-edit-member]').forEach(btn => {
+                btn.addEventListener('click', () => openMemberModal(member));
+            });
+        }
+
+        // --- Actions ---
+        function toggleCompletion(objId, memberId) {
+            const key = `${state.selectedDate}_${objId}`;
+            const next = !state.completions[key];
+            if (next) {
+                state.completions[key] = true;
+                delete state.snoozes[key];
+            } else {
+                delete state.completions[key];
+            }
+            render();
+            persistState();
+
+            if (next) {
+                const s = getMemberScore(memberId, state.selectedDate);
+                const member = state.members.find(m => m.id === memberId);
+                const celebKey = `${state.selectedDate}_${memberId}`;
+                if (s.totalCredits > 0 && s.percent === 100 && member && !state.celebratedKeys.has(celebKey)) {
+                    state.celebratedKeys.add(celebKey);
+                    showToast(`🎉 ${member.name} hit 100% for ${formatDateLabel(state.selectedDate)}!`);
+                    launchConfetti();
+                }
+            }
+        }
+
+        function toggleSnooze(objId, memberId) {
+            const obj = state.objectives.find(o => o.id === objId);
+            if (!obj || getObjectiveType(obj) !== 'weekly') return;
+            const key = `${state.selectedDate}_${objId}`;
+            const next = !state.snoozes[key];
+
+            if (next) {
+                const max = Math.max(1, Math.min(6, parseInt(obj.maxSnoozesPerWeek, 10) || 2));
+                const used = getWeeklySnoozeCount(objId, state.selectedDate);
+                if (used >= max) {
+                    showToast('No snoozes left this week (Sun–Sat)');
+                    return;
+                }
+                state.snoozes[key] = true;
+                delete state.completions[key];
+                showToast('🌙 Snoozed for today — excluded from score');
+            } else {
+                delete state.snoozes[key];
+                showToast('☀️ Objective unsnoozed');
+            }
+            render();
+            persistState();
+        }
+
+        function deleteObjective(objId) {
+            state.objectives = state.objectives.filter(o => o.id !== objId);
+            Object.keys(state.completions).forEach(k => { if (k.endsWith(`_${objId}`)) delete state.completions[k]; });
+            Object.keys(state.snoozes).forEach(k => { if (k.endsWith(`_${objId}`)) delete state.snoozes[k]; });
+            showToast('Objective deleted');
+            render();
+            persistState();
+        }
+
+        // --- Objective Modal Logic ---
+        function setTypeUI(type) {
+            document.getElementById('obj-type').value = type;
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.type === type);
+            });
+            const hint = document.getElementById('obj-type-hint');
+            const snoozeBox = document.getElementById('snooze-settings');
+            if (type === 'daily') {
+                hint.textContent = 'Appears automatically every day.';
+                snoozeBox.classList.remove('open');
+            } else if (type === 'onetime') {
+                hint.textContent = `One-time objective for ${formatDateLabel(state.selectedDate)}.`;
+                snoozeBox.classList.remove('open');
+            } else {
+                hint.textContent = 'Shows every day; can be snoozed X times per week (Sun–Sat).';
+                snoozeBox.classList.add('open');
+            }
+        }
+
+        function openObjectiveModal(memberId, obj) {
+            document.getElementById('obj-modal-title').textContent = obj ? 'Edit Objective' : 'Add Objective';
+            document.getElementById('obj-id').value = obj ? obj.id : '';
+            document.getElementById('obj-member-id').value = memberId;
+            document.getElementById('obj-title').value = obj ? obj.title : '';
+            document.getElementById('obj-credits').value = obj ? obj.credits : 5;
+            document.getElementById('obj-category').value = obj ? (obj.category || '') : '';
+            document.getElementById('obj-max-snoozes').value = obj ? (obj.maxSnoozesPerWeek || 2) : 2;
+            setTypeUI(obj ? getObjectiveType(obj) : 'daily');
+            document.getElementById('objective-modal').classList.add('open');
+            setTimeout(() => document.getElementById('obj-title').focus(), 50);
+        }
+
+        function closeObjectiveModal() {
+            document.getElementById('objective-modal').classList.remove('open');
+        }
+
+        // --- Member Modal Logic ---
+        function renderColorPicker(selected) {
+            const row = document.getElementById('color-picker');
+            row.innerHTML = COLORS.map(c => `
+                <button type="button" class="color-swatch ${c === selected ? 'selected' : ''}"
+                    style="background:${c}" data-color="${c}" aria-label="Color ${c}"></button>
+            `).join('');
+            row.querySelectorAll('[data-color]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('member-color-input').value = btn.dataset.color;
+                    renderColorPicker(btn.dataset.color);
+                });
+            });
+        }
+
+        function openMemberModal(member) {
+            document.getElementById('member-modal-title').textContent = member ? 'Edit Family Member' : 'Add Family Member';
+            document.getElementById('member-id-input').value = member ? member.id : '';
+            document.getElementById('member-name-input').value = member ? member.name : '';
+            const color = member ? member.color : COLORS[state.members.length % COLORS.length];
+            document.getElementById('member-color-input').value = color;
+            renderColorPicker(color);
+            document.getElementById('delete-member-btn').style.display = member ? 'inline-flex' : 'none';
+            document.getElementById('member-modal').classList.add('open');
+            setTimeout(() => document.getElementById('member-name-input').focus(), 50);
+        }
+
+        function closeMemberModal() {
+            document.getElementById('member-modal').classList.remove('open');
+        }
+
+        // --- Wire Static Events ---
+        document.getElementById('prev-day-btn').addEventListener('click', () => {
+            state.selectedDate = shiftDate(state.selectedDate, -1);
+            render();
+        });
+        document.getElementById('next-day-btn').addEventListener('click', () => {
+            state.selectedDate = shiftDate(state.selectedDate, 1);
+            render();
+        });
+        document.getElementById('date-picker').addEventListener('change', (e) => {
+            if (e.target.value) {
+                state.selectedDate = e.target.value;
+                render();
+            }
+        });
+
+        document.querySelectorAll('.type-btn').forEach(btn => {
+            btn.addEventListener('click', () => setTypeUI(btn.dataset.type));
+        });
+        document.querySelectorAll('.credit-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('obj-credits').value = btn.dataset.val;
+            });
+        });
+        document.querySelectorAll('.snooze-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('obj-max-snoozes').value = btn.dataset.val;
+            });
+        });
+
+        document.getElementById('close-obj-modal').addEventListener('click', closeObjectiveModal);
+        document.getElementById('cancel-obj-btn').addEventListener('click', closeObjectiveModal);
+        document.getElementById('objective-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'objective-modal') closeObjectiveModal();
+        });
+
+        document.getElementById('objective-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('obj-id').value;
+            const memberId = document.getElementById('obj-member-id').value;
+            const title = document.getElementById('obj-title').value.trim();
+            const credits = Math.max(1, parseInt(document.getElementById('obj-credits').value, 10) || 1);
+            const category = document.getElementById('obj-category').value.trim();
+            const type = document.getElementById('obj-type').value || 'daily';
+            const maxSnoozesPerWeek = type === 'weekly'
+                ? Math.max(1, Math.min(6, parseInt(document.getElementById('obj-max-snoozes').value, 10) || 2))
+                : 0;
+
+            if (!title || !memberId) return;
+
+            if (id) {
+                const idx = state.objectives.findIndex(o => o.id === id);
+                if (idx !== -1) {
+                    state.objectives[idx] = {
+                        ...state.objectives[idx],
+                        title, credits, category, type, maxSnoozesPerWeek
+                    };
+                }
+                showToast('Objective updated!');
+            } else {
+                state.objectives.push({
+                    id: uid('obj'),
+                    memberId,
+                    title,
+                    credits,
+                    category,
+                    type,
+                    maxSnoozesPerWeek,
+                    targetDate: state.selectedDate
+                });
+                showToast(`Added +${credits} cr objective!`);
+            }
+            closeObjectiveModal();
+            render();
+            persistState();
+        });
+
+        document.getElementById('close-member-modal').addEventListener('click', closeMemberModal);
+        document.getElementById('cancel-member-btn').addEventListener('click', closeMemberModal);
+        document.getElementById('member-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'member-modal') closeMemberModal();
+        });
+
+        document.getElementById('member-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('member-id-input').value;
+            const name = document.getElementById('member-name-input').value.trim();
+            const color = document.getElementById('member-color-input').value || COLORS[0];
+            if (!name) return;
+
+            if (id) {
+                const m = state.members.find(x => x.id === id);
+                if (m) { m.name = name; m.color = color; }
+                showToast('Member updated!');
+            } else {
+                const newId = uid('member');
+                state.members.push({ id: newId, name, color });
+                state.activeView = newId;
+                showToast(`Added ${name}!`);
+            }
+            closeMemberModal();
+            render();
+            persistState();
+        });
+
+        document.getElementById('delete-member-btn').addEventListener('click', () => {
+            const id = document.getElementById('member-id-input').value;
+            if (!id) return;
+            state.members = state.members.filter(m => m.id !== id);
+            state.objectives = state.objectives.filter(o => o.memberId !== id);
+            if (state.activeView === id) state.activeView = 'overview';
+            closeMemberModal();
+            showToast('Member removed');
+            render();
+            persistState();
+        });
+
+        // Initialize App immediately from localStorage, then attach real-time Firestore sync
+        loadLocalData();
+        render();
+        initFirebaseSync();
+    </script>
+</body>
+</html>
